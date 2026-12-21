@@ -28,7 +28,7 @@
         "php": "^8.2",
         "ext-intl": "*",
         "craftcms/cms": "^5.3.0",
-        "giggsey/libphonenumber-for-php": "^8.9"
+        "giggsey/libphonenumber-for-php": "^8.9|^9.0"
     },
     "require-dev": {
         "craftcms/phpstan": "dev-main",
