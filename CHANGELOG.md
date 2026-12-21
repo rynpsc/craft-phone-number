@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added support for `giggsey/libphonenumber-for-php` 9.
+
 ## 3.0.0 - 2024-09-27
 
 - Now requires Craft 5.3.0.

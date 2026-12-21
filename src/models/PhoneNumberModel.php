@@ -155,9 +155,10 @@ class PhoneNumberModel extends Model implements JsonSerializable
 	 */
 	public function formatForCountry(string $region = null): string
 	{
+		// libphonenumber 9 no longer accepts null; an empty region formats internationally, as null did.
 		return $this
 			->phoneNumberUtil
-			->formatOutOfCountryCallingNumber($this->phoneNumberObject, $region);
+			->formatOutOfCountryCallingNumber($this->phoneNumberObject, $region ?? '');
 	}
 
 	/**
@@ -222,7 +223,10 @@ class PhoneNumberModel extends Model implements JsonSerializable
 	 */
 	public function getType(): int
 	{
-		return $this->phoneNumberUtil->getNumberType($this->phoneNumberObject);
+		$type = $this->phoneNumberUtil->getNumberType($this->phoneNumberObject);
+
+		// libphonenumber 9 returns an int-backed enum where 8 returned the int itself.
+		return $type instanceof \BackedEnum ? $type->value : $type;
 	}
 
 	/**
